@@ -10,7 +10,7 @@ public class Main {
             System.out.println("Выберите операцию:\n\n0. Выход из программы\n1. Добавить дело\n2. Показать дела\n3. Удалить дело по номеру\n4. Удалить дело по названию");
             System.out.print("Ваш выбор: ");
 
-            int operationNumber = scanner.nextInt();
+            int operationNumber = Integer.parseInt(scanner.nextLine());
 
             if (operationNumber == 0) {
                 break;
@@ -19,7 +19,7 @@ public class Main {
             if (operationNumber == 1) {
                 System.out.print("Введите название задачи: ");
 
-                String name = scanner.next();
+                String name = scanner.nextLine();
                 list.add(name);
 
                 System.out.println("Добавлено!");
@@ -33,7 +33,8 @@ public class Main {
                 ListIterator<String> listIterator = list.listIterator();
 
                 System.out.print("Введите номер для удаления: ");
-                int deleteInputIdx = scanner.nextInt() - 1;
+                String deleteInput = scanner.nextLine();
+                int deleteInputIdx = Integer.parseInt(deleteInput) - 1;
 
                 if (deleteInputIdx < 0 || deleteInputIdx >= list.size()) {
                     System.out.println("Индекс вне диапазона");
@@ -53,7 +54,7 @@ public class Main {
                 ListIterator<String> listIterator = list.listIterator();
 
                 System.out.print("Введите задачу для удаления: ");
-                String deleteInputEl = scanner.next();
+                String deleteInputEl = scanner.nextLine();
 
                 while (listIterator.hasNext()) {
                     String currentEl = listIterator.next();
